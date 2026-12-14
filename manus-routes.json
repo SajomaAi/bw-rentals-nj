@@ -1,7 +1,0 @@
-{
-  "routes": [
-    { "path": "/", "title": "BW Rentals NJ — Furnished Corporate & Insurance Housing" },
-    { "path": "/robbinsville", "title": "Robbinsville Furnished Suite ($3,300/mo) — BW Rentals NJ" },
-    { "path": "/east-windsor", "title": "East Windsor Furnished Home ($5,500/mo) — BW Rentals NJ" }
-  ]
-}
