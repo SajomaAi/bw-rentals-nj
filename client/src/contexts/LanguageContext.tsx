@@ -141,6 +141,30 @@ const translations: Record<string, { en: string; es: string }> = {
   "contact.callBtn": { en: "Call 609.638.2850", es: "Llamar 609.638.2850" },
   "contact.whatsappBtn": { en: "WhatsApp", es: "WhatsApp" },
   "contact.emailBtn": { en: "Email Basilia", es: "Enviar Correo" },
+  "emailModal.title": { en: "Email Basilia Azcona", es: "Enviar Correo a Basilia Azcona" },
+  "emailModal.subtitle": {
+    en: "Choose how you would like to send your email",
+    es: "Elija cómo desea enviar su correo electrónico",
+  },
+  "emailModal.addressLabel": { en: "Direct Email", es: "Correo Directo" },
+  "emailModal.copy": { en: "Copy Email", es: "Copiar Correo" },
+  "emailModal.copied": { en: "Copied!", es: "¡Copiado!" },
+  "emailModal.copiedToast": {
+    en: "Copied bw_rentals@yahoo.com to clipboard",
+    es: "Se copió bw_rentals@yahoo.com al portapapeles",
+  },
+  "emailModal.composeLabel": { en: "Open & Compose In", es: "Abrir y Redactar En" },
+  "emailModal.gmail": { en: "Gmail", es: "Gmail" },
+  "emailModal.yahoo": { en: "Yahoo Mail", es: "Yahoo Mail" },
+  "emailModal.defaultApp": {
+    en: "Open Default Mail App",
+    es: "Abrir Aplicación de Correo",
+  },
+  "emailModal.useForm": {
+    en: "Or Send via Inquiry Form Here",
+    es: "O Enviar por el Formulario Aquí",
+  },
+  "emailModal.close": { en: "Close email options", es: "Cerrar opciones de correo" },
 
   "form.title": { en: "Send an Inquiry", es: "Enviar una Consulta" },
   "form.subtitle": {

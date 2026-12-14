@@ -1,7 +1,8 @@
 import { Link } from "wouter";
-import { Home, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
+import { Home, MapPin, MessageSquare, Phone } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { CONTACT_INFO } from "@/data/properties";
+import { EmailActionButton } from "@/components/EmailActionButton";
 
 export function Footer() {
   const { t } = useLanguage();
@@ -73,13 +74,7 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a
-                  href={`mailto:${CONTACT_INFO.email}`}
-                  className="inline-flex items-center gap-2 hover:text-white transition-colors"
-                >
-                  <Mail className="w-4 h-4 text-[#E13C95]" />
-                  {CONTACT_INFO.email}
-                </a>
+                <EmailActionButton variant="footer" />
               </li>
               <li>
                 <a

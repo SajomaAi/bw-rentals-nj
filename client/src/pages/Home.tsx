@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import {
   Briefcase,
   ChevronRight,
-  Mail,
   MapPin,
   MessageSquare,
   Phone,
@@ -19,6 +18,7 @@ import { ComparisonSection } from "@/components/ComparisonSection";
 import { InquiryForm } from "@/components/InquiryForm";
 import { Footer } from "@/components/Footer";
 import { ChatWidget } from "@/components/ChatWidget";
+import { EmailActionButton } from "@/components/EmailActionButton";
 
 export default function Home() {
   const { lang, t } = useLanguage();
@@ -209,13 +209,7 @@ export default function Home() {
                     <MessageSquare className="w-4 h-4" />
                     <span>{t("contact.whatsappBtn")}</span>
                   </a>
-                  <a
-                    href={`mailto:${CONTACT_INFO.email}`}
-                    className="inline-flex items-center gap-2 border border-slate-200 hover:border-[#C21875] bg-white text-slate-800 hover:text-[#C21875] px-6 py-3.5 rounded-full text-sm font-bold transition-colors"
-                  >
-                    <Mail className="w-4 h-4" />
-                    <span>{t("contact.emailBtn")}</span>
-                  </a>
+                  <EmailActionButton variant="outline" />
                 </div>
 
                 {/* Quick Pricing Reminder Card */}

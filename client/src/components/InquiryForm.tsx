@@ -28,9 +28,23 @@ export function InquiryForm({ defaultProperty = "both" }: InquiryFormProps) {
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
         body: formData,
       });
-      if (response.ok) {
+      let isSuccess = response.ok;
+      if (isSuccess) {
+        try {
+          const data = await response.json();
+          if (data && data.success === false) {
+            isSuccess = false;
+          }
+        } catch {
+          // Keep response.ok when response has no JSON body
+        }
+      }
+      if (isSuccess) {
         setStatus("success");
         form.reset();
         setTimeout(() => setStatus("idle"), 7000);
@@ -43,7 +57,10 @@ export function InquiryForm({ defaultProperty = "both" }: InquiryFormProps) {
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 cozy-card-shadow">
+    <div
+      id="inquiry-form"
+      className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-8 cozy-card-shadow"
+    >
       <div className="mb-6">
         <span className="inline-block text-xs font-extrabold uppercase tracking-wider text-[#C21875] bg-[#FDF2F8] px-3 py-1 rounded-full mb-2">
           {t("form.title")}

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
 import { CONTACT_INFO } from "./data/properties";
@@ -309,5 +309,58 @@ describe("BW Rentals NJ — End-to-End User Interactions & Form Submissions", ()
         name: /Vibrant, Move-In Ready Furnished Homes in New Jersey/i,
       })
     ).toBeTruthy();
+  });
+
+  it("opens Email Basilia options modal with copy email, Gmail/Yahoo/mailto links, and Inquiry Form shortcut", async () => {
+    const user = userEvent.setup();
+    const writeTextMock = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: writeTextMock },
+      configurable: true,
+    });
+
+    navigateTo("/");
+    render(<App />);
+
+    await screen.findByText(/Showing 2 of 2 residences/i);
+
+    await user.click(screen.getByRole("button", { name: /Email Basilia/i }));
+
+    const dialog = await screen.findByRole("dialog", {
+      name: /Email Basilia Azcona/i,
+    });
+    expect(dialog).toBeTruthy();
+    expect(within(dialog).getByText(CONTACT_INFO.email)).toBeTruthy();
+
+    const gmailLink = within(dialog).getByRole("link", { name: /Gmail/i });
+    expect(gmailLink.getAttribute("href")).toContain(
+      "https://mail.google.com/mail/"
+    );
+    expect(gmailLink.getAttribute("href")).toContain(
+      encodeURIComponent(CONTACT_INFO.email)
+    );
+
+    const yahooLink = within(dialog).getByRole("link", { name: /Yahoo Mail/i });
+    expect(yahooLink.getAttribute("href")).toContain(
+      "https://compose.mail.yahoo.com/"
+    );
+
+    const mailtoLink = within(dialog).getByRole("link", {
+      name: /Open Default Mail App/i,
+    });
+    expect(mailtoLink.getAttribute("href")).toContain(
+      `mailto:${CONTACT_INFO.email}`
+    );
+
+    await user.click(within(dialog).getByRole("button", { name: /Copy Email/i }));
+    await waitFor(() => {
+      expect(writeTextMock).toHaveBeenCalledWith(CONTACT_INFO.email);
+      expect(within(dialog).getByText(/Copied!/i)).toBeTruthy();
+    });
+
+    await user.click(
+      within(dialog).getByRole("button", { name: /Or Send via Inquiry Form Here/i })
+    );
+    expect(screen.queryByRole("dialog", { name: /Email Basilia Azcona/i })).toBeNull();
   });
 });

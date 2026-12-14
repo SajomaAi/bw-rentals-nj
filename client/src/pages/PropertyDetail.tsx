@@ -24,6 +24,7 @@ import { Navbar } from "@/components/Navbar";
 import { InquiryForm } from "@/components/InquiryForm";
 import { Footer } from "@/components/Footer";
 import { ChatWidget } from "@/components/ChatWidget";
+import { EmailActionButton } from "@/components/EmailActionButton";
 import NotFound from "@/pages/NotFound";
 
 interface PropertyDetailProps {
@@ -359,6 +360,12 @@ export default function PropertyDetail({ propertyId }: PropertyDetailProps) {
                     <MessageSquare className="w-4 h-4" />
                     <span>WhatsApp</span>
                   </a>
+                </div>
+                <div className="mt-2.5">
+                  <EmailActionButton
+                    variant="sidebar"
+                    subject={`BW Rentals NJ — Inquiry for ${c.town} (${property.priceFormatted}/mo)`}
+                  />
                 </div>
               </div>
 
